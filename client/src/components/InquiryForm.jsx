@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Send } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
-import { buildWhatsAppUrl } from '../services/api';
+import { submitInquiry, buildWhatsAppUrl } from '../services/api';
 
 export default function InquiryForm({ company, products = [] }) {
   const [form, setForm] = useState({
@@ -13,11 +13,11 @@ export default function InquiryForm({ company, products = [] }) {
     quantity_cases: 50,
     message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [loadingMode, setLoadingMode] = useState(null); // 'submit' | 'whatsapp' | null
+  const [submittedMode, setSubmittedMode] = useState(null);
   const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleAction = async (mode) => {
     setError('');
 
     const cleanName = form.customer_name.trim();
@@ -32,37 +32,54 @@ export default function InquiryForm({ company, products = [] }) {
       return;
     }
 
-    const lines = [
-      `Hello FrozyL team,`,
-      '',
-      `I would like a wholesale quote for ${form.product_name} (${form.quantity_cases} cases).`,
-      '',
-      `Name: ${cleanName}`,
-      `Phone: ${form.phone.trim()}`,
-    ];
-    if (form.business_name.trim()) lines.push(`Business: ${form.business_name.trim()}`);
-    if (form.city.trim()) lines.push(`City: ${form.city.trim()}`);
-    if (form.message.trim()) lines.push(`Note: ${form.message.trim()}`);
+    setLoadingMode(mode);
+    try {
+      await submitInquiry({
+        ...form,
+        customer_name: cleanName,
+        phone: form.phone.trim(),
+      });
 
-    const waMessage = lines.join('\n');
+      if (mode === 'whatsapp') {
+        const lines = [
+          'Hello FrozyL team,',
+          '',
+          `I would like a wholesale quote for ${form.product_name} (${form.quantity_cases} cases).`,
+          '',
+          `Name: ${cleanName}`,
+          `Phone: ${form.phone.trim()}`,
+        ];
+        if (form.business_name.trim()) lines.push(`Business: ${form.business_name.trim()}`);
+        if (form.city.trim()) lines.push(`City: ${form.city.trim()}`);
+        if (form.message.trim()) lines.push(`Note: ${form.message.trim()}`);
 
-    const waUrl = buildWhatsAppUrl(company?.whatsapp_number, waMessage);
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-    setSubmitted(true);
+        window.open(buildWhatsAppUrl(company?.whatsapp_number, lines.join('\n')), '_blank', 'noopener,noreferrer');
+      }
+
+      setSubmittedMode(mode);
+    } catch (err) {
+      setError(err.message || 'Could not submit inquiry. Please try again.');
+    } finally {
+      setLoadingMode(null);
+    }
   };
 
-  if (submitted) {
+  if (submittedMode) {
     return (
       <div className="bg-pink-50 border border-pink-200 rounded-2xl p-6 text-center">
         <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto mb-3" />
         <h3 className="text-lg font-bold text-slate-900 mb-1">
-          Redirecting to WhatsApp!
+          {submittedMode === 'whatsapp'
+            ? 'Inquiry Saved & Redirecting to WhatsApp!'
+            : 'Thank You! Your Wholesale Inquiry Has Been Submitted'}
         </h3>
         <p className="text-sm text-slate-600 mb-4">
-          Thank you, {form.customer_name}. Please tap <strong>Send</strong> in WhatsApp to complete your inquiry.
+          {submittedMode === 'whatsapp'
+            ? `Thank you, ${form.customer_name}. Your inquiry is saved and WhatsApp is open—tap Send to chat.`
+            : `Thank you, ${form.customer_name}. Our wholesale team will contact you shortly.`}
         </p>
         <button
-          onClick={() => setSubmitted(false)}
+          onClick={() => setSubmittedMode(null)}
           className="text-sm font-semibold text-pink-700 hover:underline"
         >
           Send another inquiry
@@ -72,7 +89,13 @@ export default function InquiryForm({ company, products = [] }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-pink-100 p-5 sm:p-6 shadow-sm space-y-4">
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        handleAction('submit');
+      }}
+      className="bg-white rounded-2xl border border-pink-100 p-5 sm:p-6 shadow-sm space-y-4"
+    >
       <h3 className="text-xl font-bold text-slate-900">Request Wholesale Quote</h3>
       {error && <p className="text-sm text-rose-600 bg-rose-50 p-3 rounded-xl">{error}</p>}
 
@@ -161,13 +184,26 @@ export default function InquiryForm({ company, products = [] }) {
         />
       </div>
 
-      <button
-        type="submit"
-        className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold py-3 px-5 rounded-xl transition-colors shadow-sm"
-      >
-        <WhatsAppIcon className="w-4 h-4" />
-        Send on WhatsApp
-      </button>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        <button
+          type="submit"
+          disabled={loadingMode !== null}
+          className="w-full inline-flex items-center justify-center gap-2 bg-pink-600 hover:bg-pink-700 disabled:opacity-60 text-white font-semibold py-3 px-4 rounded-xl transition-colors shadow-sm text-sm"
+        >
+          <Send className="w-4 h-4" />
+          {loadingMode === 'submit' ? 'Submitting...' : 'Submit Inquiry'}
+        </button>
+
+        <button
+          type="button"
+          disabled={loadingMode !== null}
+          onClick={() => handleAction('whatsapp')}
+          className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] disabled:opacity-60 text-white font-semibold py-3 px-4 rounded-xl transition-colors shadow-sm text-sm"
+        >
+          <WhatsAppIcon className="w-4 h-4" />
+          {loadingMode === 'whatsapp' ? 'Saving...' : 'Submit & WhatsApp'}
+        </button>
+      </div>
     </form>
   );
 }
