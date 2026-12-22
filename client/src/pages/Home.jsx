@@ -13,14 +13,24 @@ import { buildWhatsAppUrl } from '../services/api';
 export default function Home({ company, products }) {
   const orgSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': 'LocalBusiness',
     name: company?.name,
-    description: company?.tagline,
+    description: company?.about_text || company?.tagline,
     telephone: company?.phone,
     email: company?.email,
+    hasMap: 'https://maps.app.goo.gl/5VnMLA8MzCnkcpBC8',
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 26.7429986,
+      longitude: 83.2411057,
+    },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: company?.address,
+      streetAddress: 'Plot No. B1-3, Sector-13, GIDA',
+      addressLocality: 'Gorakhpur',
+      addressRegion: 'UP',
+      postalCode: '273209',
+      addressCountry: 'IN',
     },
   };
 

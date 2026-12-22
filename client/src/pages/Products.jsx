@@ -9,12 +9,33 @@ export default function Products({ company, products }) {
   const filtered =
     selected === 'All' ? products : products.filter((p) => p.category === selected);
 
+  const productListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: products.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Product',
+        name: p.name,
+        category: p.category,
+        description: p.description,
+        brand: {
+          '@type': 'Brand',
+          name: 'FrozyL',
+        },
+        image: p.image_url || '/images/banners/banner-all-bottles.jpg',
+      },
+    })),
+  };
+
   return (
     <>
       <SEO
         title="Wholesale Products"
-        description="Browse our wholesale range of Lahori Jeera, Litchi Juice, and Pure Packaged Drinking Water."
+        description="Browse FrozyL's wholesale range: CAMP-X Cola, Orange, Lemon-Lime, Jalori & Punjabi Zeera, and SILCA Packaged Drinking Water."
         company={company}
+        schemaData={productListSchema}
       />
 
       <section className="py-14 bg-gradient-to-b from-pink-200 via-rose-200/90 to-pink-300/80 min-h-[70vh]">
