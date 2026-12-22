@@ -12,7 +12,7 @@ const SLIDES = [
     titleStart: 'Sabka Taste,',
     titleHighlight: 'Pure Refreshment!',
     subtitle:
-      'FroozyL (Detox Foods & Beverages, GIDA Gorakhpur) — FSSAI, ISO 9001:2015 & MSME ZED certified wholesale supply.',
+      'FrozyL (Detox Foods & Beverages, GIDA Gorakhpur) — FSSAI, ISO 9001:2015 & MSME ZED certified wholesale supply.',
     highlights: ['16 MT/Day Plant', 'FSSAI & ISO 9001:2015', 'Pan-Region Dispatch'],
     bannerUrl: '/images/banners/banner-all-bottles.jpg',
     ctaText: 'Explore Range',

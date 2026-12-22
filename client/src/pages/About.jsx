@@ -57,7 +57,7 @@ export default function About({ company }) {
               GIDA, Gorakhpur • Certified Beverage Manufacturer
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-              About <span className="text-pink-600">{company?.name || 'FroozyL'}</span>
+              About <span className="text-pink-600">{company?.name || 'FrozyL'}</span>
             </h1>
             <p className="text-sm sm:text-base lg:text-lg text-slate-700 leading-relaxed">
               {company?.about_text}
@@ -121,7 +121,7 @@ export default function About({ company }) {
             <div className="bg-gradient-to-br from-pink-100 via-rose-50 to-pink-200 p-3 sm:p-5 rounded-3xl border border-pink-200 shadow-lg shadow-pink-200/50">
               <img
                 src="/images/froozyl-poster.jpg"
-                alt="FroozyL Official Product Lineup Poster"
+                alt="FrozyL Official Product Lineup Poster"
                 className="w-full rounded-2xl border border-white shadow-sm object-contain"
               />
             </div>
@@ -218,7 +218,7 @@ export default function About({ company }) {
       <section className="py-8 sm:py-12 bg-gradient-to-r from-pink-600 to-rose-600 text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div>
-            <h2 className="text-xl sm:text-2xl font-extrabold">Ready to Stock FroozyL Beverages?</h2>
+            <h2 className="text-xl sm:text-2xl font-extrabold">Ready to Stock FrozyL Beverages?</h2>
             <p className="text-pink-100 text-xs sm:text-sm mt-1">
               Explore our wholesale range or message us directly for distributor pricing.
             </p>

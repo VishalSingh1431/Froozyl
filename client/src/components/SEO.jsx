@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
 export default function SEO({ title, description, company, schemaData }) {
-  const siteName = company?.name || 'FroozyL — Detox Foods and Beverages';
+  const siteName = company?.name || 'FrozyL — Detox Foods and Beverages';
   const fullTitle = title ? `${title} | ${siteName}` : siteName;
   const metaDesc =
     description ||

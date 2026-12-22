@@ -1,10 +1,10 @@
 const API_BASE = '/api';
 
 export const DEFAULT_COMPANY = {
-  name: 'FroozyL — Detox Foods and Beverages',
+  name: 'FrozyL — Detox Foods and Beverages',
   tagline: 'Har Boond Mein Taazgi, Har Ghoont Mein Thandak! — Sabka Taste, Pure Refreshment!',
   about_text:
-    'Detox Foods and Beverages (FroozyL) is a GIDA, Gorakhpur-based beverage manufacturer with a 16 MT/Day production capacity. We craft refreshing carbonated soft drinks (CAMP-X), authentic spiced jeera beverages (Jalori & Punjabi Zeera), and pure packaged drinking water (SILCA) for wholesale distributors, retailers, and event suppliers.',
+    'Detox Foods and Beverages (FrozyL) is a GIDA, Gorakhpur-based beverage manufacturer with a 16 MT/Day production capacity. We craft refreshing carbonated soft drinks (CAMP-X), authentic spiced jeera beverages (Jalori & Punjabi Zeera), and pure packaged drinking water (SILCA) for wholesale distributors, retailers, and event suppliers.',
   address: 'Plot No. B1-3, Sector-13, GIDA, Gorakhpur, Uttar Pradesh - 273209',
   google_maps_url:
     'https://maps.google.com/maps?q=Detox+foods+and+beverages,+GIDA,+Gorakhpur&ll=26.7429986,83.2411057&z=16&output=embed',
@@ -23,7 +23,7 @@ export const DEFAULT_COMPANY = {
     instagram: 'https://instagram.com',
     facebook: 'https://facebook.com',
   },
-  logo_url: '/images/froozyl-logo.jpg',
+  logo_url: '/images/frozyl-logo.jpg',
 };
 
 export const DEFAULT_PRODUCTS = [

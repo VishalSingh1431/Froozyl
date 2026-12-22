@@ -36,7 +36,7 @@ export default function LocationMap({ company }) {
     marker
       .bindPopup(
         `<div style="font-family:Inter,sans-serif;font-size:12px;line-height:1.45;">
-          <strong style="color:#be185d;">${company?.name || 'FroozyL — Detox Foods and Beverages'}</strong><br/>
+          <strong style="color:#be185d;">${company?.name || 'FrozyL — Detox Foods and Beverages'}</strong><br/>
           <span>${company?.address || 'Plot No. B1-3, Sector-13, GIDA, Gorakhpur'}</span><br/>
           <a href="${GOOGLE_MAPS_LINK}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:4px;color:#db2777;font-weight:700;text-decoration:underline;">
             Open in Google Maps ↗

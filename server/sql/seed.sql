@@ -1,12 +1,12 @@
--- Seed FroozyL (Detox Foods and Beverages) company info if empty
+-- Seed FrozyL (Detox Foods and Beverages) company info if empty
 INSERT INTO company_info (
   name, tagline, about_text, address, google_maps_url,
   phone, whatsapp_number, email, certificates
 )
 SELECT
-  'FroozyL — Detox Foods and Beverages',
+  'FrozyL — Detox Foods and Beverages',
   'Har Boond Mein Taazgi, Har Ghoont Mein Thandak! — Sabka Taste, Pure Refreshment!',
-  'Detox Foods and Beverages (FroozyL) is a GIDA, Gorakhpur-based beverage manufacturer with a 16 MT/Day production capacity. We craft refreshing carbonated soft drinks (CAMP-X), authentic spiced jeera beverages (Jalori & Punjabi Zeera), and pure packaged drinking water (SILCA) for wholesale distributors, retailers, and event suppliers.',
+  'Detox Foods and Beverages (FrozyL) is a GIDA, Gorakhpur-based beverage manufacturer with a 16 MT/Day production capacity. We craft refreshing carbonated soft drinks (CAMP-X), authentic spiced jeera beverages (Jalori & Punjabi Zeera), and pure packaged drinking water (SILCA) for wholesale distributors, retailers, and event suppliers.',
   'Plot No. B1-3, Sector-13, GIDA, Gorakhpur, Uttar Pradesh - 273209',
   'https://maps.google.com/maps?q=Detox+foods+and+beverages,+GIDA,+Gorakhpur&ll=26.7429986,83.2411057&z=16&output=embed',
   '+91 98891 85000 / +91 98382 82882',
@@ -21,7 +21,7 @@ SELECT
   ]'::jsonb
 WHERE NOT EXISTS (SELECT 1 FROM company_info);
 
--- Seed FroozyL wholesale products
+-- Seed FrozyL wholesale products
 INSERT INTO products (name, slug, category, description, variants, highlights, image_url, accent_color)
 VALUES
   (

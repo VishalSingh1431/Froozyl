@@ -10,12 +10,12 @@ export default function Footer({ company }) {
           {company?.logo_url && (
             <img
               src={company.logo_url}
-              alt={company?.name || 'FroozyL'}
+              alt={company?.name || 'FrozyL'}
               className="h-12 w-auto object-contain bg-white px-3 py-1.5 rounded-xl shadow-md mb-3"
             />
           )}
           <h3 className="text-white font-bold text-lg mb-2">
-            {company?.name || 'FroozyL — Detox Foods and Beverages'}
+            {company?.name || 'FrozyL — Detox Foods and Beverages'}
           </h3>
           <p className="text-sm text-pink-100 leading-relaxed">
             {company?.tagline}
@@ -73,7 +73,7 @@ export default function Footer({ company }) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-pink-400/40 text-xs text-pink-100 flex flex-col sm:flex-row justify-between items-center gap-2">
-        <span>© {new Date().getFullYear()} {company?.name || 'FroozyL'}. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} {company?.name || 'FrozyL'}. All rights reserved.</span>
         <span>Wholesale Beverage Manufacturing</span>
       </div>
     </footer>

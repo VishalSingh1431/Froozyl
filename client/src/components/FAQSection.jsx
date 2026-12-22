@@ -11,7 +11,7 @@ const FAQS = [
     a: 'We dispatch bulk orders directly from our GIDA, Gorakhpur manufacturing plant (16 MT/Day capacity) via trusted regional transport partners or buyer-arranged vehicles.',
   },
   {
-    q: 'What is the shelf life of FroozyL beverages?',
+    q: 'What is the shelf life of FrozyL beverages?',
     a: 'Our carbonated drinks and spiced jeera beverages have up to 12 months shelf life when stored in a cool, dry place away from direct sunlight.',
   },
   {

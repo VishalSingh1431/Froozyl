@@ -33,7 +33,7 @@ export default function InquiryForm({ company, products = [] }) {
     }
 
     const lines = [
-      `Hello FroozyL team,`,
+      `Hello FrozyL team,`,
       '',
       `I would like a wholesale quote for ${form.product_name} (${form.quantity_cases} cases).`,
       '',
