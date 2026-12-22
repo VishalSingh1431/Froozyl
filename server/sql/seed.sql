@@ -1,7 +1,7 @@
 -- Seed FrozyL (Detox Foods and Beverages) company info if empty
 INSERT INTO company_info (
   name, tagline, about_text, address, google_maps_url,
-  phone, whatsapp_number, email, certificates
+  phone, whatsapp_number, email, certificates, logo_url
 )
 SELECT
   'FrozyL — Detox Foods and Beverages',
@@ -18,7 +18,8 @@ SELECT
     {"name": "ISO Certified", "number": "ISO 9001:2015"},
     {"name": "MSME ZED Bronze", "number": "UDYAM-UP-32-0097270"},
     {"name": "UPPCB Green Category", "number": "Consent Valid till 31/03/2028"}
-  ]'::jsonb
+  ]'::jsonb,
+  '/images/frozyl-logo.jpg'
 WHERE NOT EXISTS (SELECT 1 FROM company_info);
 
 -- Seed FrozyL wholesale products
