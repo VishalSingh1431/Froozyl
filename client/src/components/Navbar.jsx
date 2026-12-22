@@ -36,7 +36,7 @@ export default function Navbar({ company }) {
               <Droplets className="w-6 h-6" />
             </div>
           )}
-          <span className="text-[9px] sm:text-[11px] font-semibold uppercase tracking-widest text-pink-100 leading-none mt-1.5">
+          <span className="text-[9px] sm:text-[11px] font-bold uppercase tracking-widest text-white leading-none mt-1.5">
             Detox Foods &amp; Beverages
           </span>
         </Link>
@@ -49,8 +49,8 @@ export default function Navbar({ company }) {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative py-2 text-sm font-medium transition-colors ${
-                  active ? 'text-white font-semibold' : 'text-pink-100 hover:text-white'
+                className={`relative py-2 text-sm font-bold transition-colors ${
+                  active ? 'text-white' : 'text-white/90 hover:text-white'
                 }`}
               >
                 {link.name}
@@ -93,7 +93,7 @@ export default function Navbar({ company }) {
               key={link.path}
               to={link.path}
               onClick={() => setOpen(false)}
-              className="block text-base font-medium text-pink-50 hover:text-white py-1"
+              className="block text-base font-bold text-white hover:text-pink-100 py-1"
             >
               {link.name}
             </Link>
